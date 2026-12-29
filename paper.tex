@@ -1,0 +1,1123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype,xcolor,titlesec}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.25pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\GH}{\Gamma}
+\newcommand{\bG}{\mathcal G}
+\newcommand{\ac}{\operatorname{aconv}}
+\hypersetup{pdftitle={Curvature moduli of twisted Hilbert spaces}}
+\title{Curvature moduli of twisted Hilbert spaces}
+\author{Willy Nilsson}
+\date{December 2026}
+\begin{document}
+\color{ink}
+\begin{center}
+{\small\sffamily\bfseries\color{teal} BANACH SPACE GEOMETRY \qquad INTERPOLATION AND LIFTING\par}
+\vspace{11pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{navy}Curvature moduli of twisted Hilbert spaces\par}
+\vspace{11pt}
+{\large\bfseries Willy Nilsson\par}
+\vspace{3pt}
+{\small\color{quiet}Independent researcher \quad $\cdot$ \quad December 2026\par}
+\end{center}
+
+\begin{abstract}
+We realize prescribed rates for Pisier's curvature modulus, up to absolute
+factors, in separable Banach spaces with an isometric Hilbert subspace and
+isometric Hilbert quotient. The rates are given by nondecreasing functions
+\(h:(0,1]\to(0,1]\) with \(h(1)=1\) and \(h(t)/t\) nonincreasing.
+The same spaces realize the rates for a modulus defined using regular
+graphs. In particular uniform curvature need not have power type, giving
+a negative answer to Pisier's Problem 2.3. We also obtain a
+\(t\log(8/t)\) bound in both directions for homeomorphisms between
+the unit spheres of twisted Hilbert spaces and Hilbert spaces. A
+Kalton--Peck construction shows that this order is necessary in general.
+For the quotient map in this example we determine the best leading
+coefficient of $t\log(1/t)$ for a section on the unit ball. It is one
+for a single section and one half if the section can depend on the scale.
+In a specified norm on the classical Kalton--Peck space we obtain
+$t\log(1/t)+O(t)$ for both curvature tests, again with leading
+coefficient one.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Uniform curvature, extensions of Hilbert spaces, regular graphs, sections.}
+
+\section{The curvature question}
+
+Over the real or complex field $\KK$, put
+\[
+  \Delta_X(t)=\sup\left\{
+   \|T\otimes I_X:\ell_2^m(X)\to\ell_2^m(X)\|:
+     m\ge1,\ T=(t_{ij}),\ \|T\|_{2\to2}\le t,\
+                           \|(|t_{ij}|)\|_{2\to2}\le1\right\}
+\]
+for a Banach space $X$ and $0<t\le1$. This is Pisier's modulus
+\cite[(2.2)]{PisierCurved}. The norm of the entrywise absolute
+matrix is the \emph{regular norm}. It bounds the amplified norm
+by the triangle inequality. The space is \emph{uniformly curved}
+if $\Delta_X(t)\to0$ as $t\downarrow0$. It has \emph{power-type
+curvature} if $\Delta_X(t)=O(t^\theta)$ for some $\theta>0$.
+Pisier asks in \cite[Problem~2.3]{PisierCurved} whether the first
+condition implies the second. The question also appears in
+Fantato and Ferenczi \cite[p.~25]{FF}.
+
+For a finite simple connected non-bipartite regular graph $G$, let $P_G$ be
+its normalized adjacency matrix. Let $\epsilon(G,X)$ be the norm of
+$P_G\otimes I_X$ on the mean-zero subspace of $\ell_2(G;X)$,
+and $\epsilon(G)=\epsilon(G,\KK)$. Write
+\[
+     \GH_X(t)=\sup_{\epsilon(G)\le t}\epsilon(G,X),
+\]
+with the degree allowed to vary. This is the graph test of
+\cite[Problem~3.1]{PisierCurved}. Subtracting the averaging matrix
+and dividing by two gives $\GH_X(t)\le 2\Delta_X(t/2)$.
+
+\begin{thm}\label{main}
+Suppose $h:(0,1]\to(0,1]$ is nondecreasing, $h(1)=1$ and
+$h(t)/t$ is nonincreasing. Over either field there is a separable
+Banach space $X$ having a closed subspace isometric to $\ell_2$
+with quotient isometric to $\ell_2$, such that
+\[
+     \frac{h(t)}{10}\le\Delta_X(t)\le5h(t),\qquad
+     \frac{h(t)}{20}\le\GH_X(t)\le10h(t)\qquad(0<t\le1).
+\]
+The lower graph bound uses a single sequence of graphs independent of $h$.
+\end{thm}
+
+Every curvature modulus of a nonzero space satisfies the hypotheses
+on $h$. Indeed inclusion of the matrix sets gives monotonicity,
+the identity gives equality at one, and scaling admissible matrices
+down gives the last condition.
+A \emph{twisted Hilbert space} is an extension of a Hilbert space by
+a Hilbert space, allowing isomorphisms at the two ends of the exact
+sequence. Theorem~\ref{main} thus realizes all curvature moduli up
+to universal factors in this class.
+
+\begin{cor}\label{slow}
+There are uniformly curved twisted Hilbert spaces with no power
+bound. Uniform curvature also fails to pass to extensions, even
+when both end spaces are Hilbert spaces.
+\end{cor}
+\begin{proof}
+Use $h(t)=1/(1+\log(1/t))$ in the first assertion and $h(t)=1$
+in the second. Both have the required monotonicities.
+\end{proof}
+
+All these extensions are superreflexive. Indeed an ultrapower
+of the sequence is again exact, by lifting representatives with
+bounded cost. Its two end spaces are Hilbert spaces and hence
+reflexive. Reflexivity passes to extensions, so the ultrapower
+criterion applies. For complex spaces the first example in
+Corollary~\ref{slow} lies outside the class of subquotients of
+$\theta$-Hilbertian spaces for every $\theta>0$, even up to
+isomorphism, since such subquotients satisfy a power bound by interpolation
+\cite[\S7, (7.2) and the paragraph following it]{PisierCurved}.
+See also \cite[Theorem~5.9]{FF} for the characterization.
+Changing the norm by a fixed equivalence changes either modulus
+by at most a fixed factor.
+
+Related counterexamples among superreflexive spaces are described
+by Cheng and Wang and by Hamad. Cheng and Wang \cite[Theorem~B]{CW} give the
+expander obstruction of \cite[Section~3]{PisierCurved}, and
+Hamad's preprint addresses both parts of Pisier's Problem~2.4
+\cite[Corollary~6.2]{Hamad}. Our examples give quantitative control
+with two Hilbert end spaces. In Section~\ref{section:lift} we
+prove that every such extension admits a homeomorphism of its sphere
+onto a Hilbert sphere with modulus $O(t\log(8/t))$ in both directions.
+In particular the estimates for sphere embeddings in
+\cite[Corollary~5.10]{FF}, for any fixed $0<\theta<1$, cannot
+characterize power-type curvature. The two-sided estimates of Theorem~\ref{main} are for the specific
+spaces constructed here. They leave the general comparison in
+Pisier's Problem~3.1 open.
+
+The proof of Theorem~\ref{main} assigns one finite-dimensional
+extension to each graph degree. Large girth controls a few heavy
+coordinates by a forest estimate. The scalar spectral norm handles
+the others. The Hilbert sum combines these bounds across degrees.
+Section~\ref{section:lift} starts a separate argument that applies to
+every twisted Hilbert space. Its last two results fix one particular
+quotient norm. Section~\ref{sec:kp} relates this example to the
+classical Kalton--Peck space and computes the leading term of both
+curvature moduli. All numerical coefficients here depend on the
+chosen normalization.
+
+\section{A calculation on a forest}\label{forest}
+Fix $d\ge4$. Choose a simple $d$-regular graph $G_d$ on
+$n\ge10d$ vertices, of girth greater than $2e^{2d}$, with
+\begin{equation}\label{graph}
+               \epsilon(G_d)<\min(1,2/\sqrt d).
+\end{equation}
+For fixed $d$ and any fixed integer $r$ the probability of girth
+greater than $r$ in a uniformly random simple $d$-regular graph
+has a positive limit as $n\to\infty$ with $nd$ even. Indeed the
+counts of cycles of lengths $3,\ldots,r$ converge jointly to
+independent Poisson variables of finite means
+\cite[Theorem~11]{Johnson}. Take $r=\lceil 2e^{2d}\rceil$.
+Friedman's theorem \cite[Theorem~1]{Bordenave} puts every
+nontrivial eigenvalue of the adjacency matrix in modulus below
+$2\sqrt d$ with probability tending to one, since
+$2\sqrt{d-1}<2\sqrt d$. This yields \eqref{graph}, which also
+ensures connectivity and non-bipartiteness.
+
+Let $A$ be the adjacency matrix. We view it as a bipartite graph
+on two copies of the vertex set, with edges $(i,j)$ whenever
+$A_{ij}=1$. Its girth is at least that of $G_d$, since a simple
+cycle in this double cover projects to a closed walk without
+immediate reversals, containing a cycle of at most the same length.
+The construction below also works with arbitrary signs on the
+edges of this bipartite graph.
+
+\subsection{Two nonlinear corrections}
+
+All scalar pairings below are bilinear, including over the complex
+field. We identify vectors with linear functionals by the bilinear
+dot product. The dual norm is still the Euclidean norm. Let $f,z$
+be unit Euclidean vectors indexed respectively by the rows and
+columns. Choose $t$ in $[e^{-d},1]$ with probability density
+\[
+                        \frac{1}{d}\,\frac{dt}{t}.
+\]
+A coordinate of either vector is called heavy if its modulus
+exceeds $t$. For each column $j$ select among its heavy row
+neighbors an $i=i(j)$ of largest $|f_i|$, if any. For each row
+$i$ select among its heavy column neighbors a $j=j(i)$ of
+largest $|z_j|$, if any. Break ties by the least index.
+
+Define
+\[
+ b^t_j(f)=\sum_{i:\,|f_i|\le t} A_{ij} f_i+
+                             A_{i(j),j} f_{i(j)},\qquad
+ c^t_i(z)=A_{i,j(i)}z_{j(i)},
+\]
+where a missing selection contributes zero. Let $b,c$ be the
+respective expectations in $t$. Extend them by homogeneity to
+all vectors, with value zero at zero. These rules are compatible
+with scalar phases. In particular
+\begin{equation}\label{pis:anchors}
+            b(e_i)=A^{\mathsf T}e_i,\qquad c(e_j)=Ae_j .
+\end{equation}
+
+\begin{lem}\label{pis:key}
+For all vectors $f,z$,
+\[
+   |K(f,z)|\le 4\|f\|_2\|z\|_2,\qquad
+   K(f,z)=b(f)\cdot z+f\cdot c(z)-f\cdot Az .
+\]
+\end{lem}
+\begin{proof}
+Normalize both vectors. At a fixed $t$, expand the analogous
+expression $K^t$ using $b^t,c^t$ as a sum over edges. An edge
+joining two light coordinates contributes zero. Each edge with
+exactly one heavy coordinate contributes at most $|f_i z_j|$
+in modulus. For edges joining two heavy coordinates its
+coefficient relative to $A_{ij}f_i z_j$ equals the number
+of its endpoints selecting it, minus one.
+
+The graph induced by the heavy vertices is a forest since it has at
+most $2t^{-2}\le2e^{2d}$ vertices. The edges selected by both
+endpoints form a matching, so their total absolute contribution
+is at most one by Cauchy--Schwarz. Root each tree. Consider the
+edges selected by neither endpoint whose parent is a row $i$
+and child a column $j$. Since $j$ did not select $i$, it
+selected a row child $i'$ with $|f_{i'}|\ge |f_i|$.
+
+The assigned edges $(i',j)$ form a matching, since each child
+has just one parent and each $j$ selects just one neighbor.
+Consequently the sum of $|f_i z_j|$ over the original edges of
+this orientation is at most one. Reversing the roles of the two
+parts gives at most one more. Thus the heavy-heavy contribution
+is at most three in modulus for every $t$.
+
+For an edge with endpoint moduli $a,b>0$, its probability of being
+mixed is at most $|\log(a/b)|/d$. Since
+$ab|\log(a/b)|\le(a^2+b^2)/2$, and each vertex occurs in $d$
+edges, the expected total absolute mixed contribution is at most
+\[
+           \frac{d(\|f\|_2^2+\|z\|_2^2)}{2d}
+                   =1 .
+\]
+An endpoint of modulus zero contributes nothing. Taking expectations
+proves the lemma.
+\end{proof}
+
+\section{The extensions and their moduli}
+
+Fix $0<\gamma\le1/4$. On pairs $(y,z)$ of Euclidean $n$-vectors
+use the norm with closed unit ball
+\[
+ \overline{\operatorname{aconv}}\Big(
+   \{(y,0):\|y\|_2\le1\}\ \cup\
+   \{(\gamma c(z),z):\|z\|_2=1\}\Big).
+\]
+Here the absolute convex hull uses scalars in the given field.
+The displayed set is bounded and spans, so this gives a norm,
+and we denote the space by $W_{d,\gamma}$. The projection onto
+the second coordinate is a metric quotient onto $\ell_2^n$ since
+it maps the unit ball onto the Euclidean unit ball.
+For every Euclidean unit vector $f$, the linear functional
+\[
+    \Lambda_f(y,z)=f\cdot y+\gamma\big(b(f)-A^{\mathsf T}f\big)\cdot z
+\]
+has norm at most one. This follows on the first set of generators
+by Cauchy--Schwarz and on the second by Lemma~\ref{pis:key}.
+
+Taking all $f$ shows that the kernel is isometric to $\ell_2^n$.
+
+\begin{lem}\label{pis:finite}
+For $0<\epsilon\le1$,
+\begin{align*}
+ \max\{\epsilon,\ \tfrac9{20}\gamma\min(1,\sqrt d\,\epsilon)\}
+       &\le\Delta_{W_{d,\gamma}}(\epsilon)\\
+       &\le\min\{\sqrt{10}\,\epsilon+4\gamma,\
+                            2(1+\gamma\sqrt d)\epsilon\}.
+\end{align*}
+Also $\epsilon(G_d,W_{d,\gamma})\ge9\gamma/20$.
+\end{lem}
+\begin{proof}
+Write $W=W_{d,\gamma}$. The scalar matrix $(\epsilon)$ gives
+the first lower bound. Let $x_j=(\gamma c(e_j),e_j)$ and use
+the dual functionals $\Lambda_{e_i}$. By \eqref{pis:anchors},
+$\Lambda_{e_i}(x_j)=\gamma A_{ij}$. Write $P=A/d$ and let $E$ be the averaging matrix.
+Then
+\[
+  \frac1n\sum_{i,j}(P-E)_{ij}\Lambda_{e_i}(x_j)
+             =\gamma(1-d/n)\ge9\gamma/10 .
+\]
+The dual tuple has norm at most $\sqrt n$. The centered input
+$(I-E)x$ has norm at most $2\sqrt n$, so testing $P$ on this
+tuple gives the graph lower bound. Also $(P-E)/2$ has regular
+norm at most one and scalar norm at most $1/\sqrt d$ by
+\eqref{graph}. Using the original input of norm $\sqrt n$ and
+scaling the matrix by $\min(1,\sqrt d\,\epsilon)$ gives the
+second lower bound for $\Delta_W$.
+
+For the first upper bound, let $x=(y,z)$ be a point of the unit
+ball. We can assign to it a vector $y_0$ with $\|y_0\|_2\le1$
+and
+\begin{equation}\label{pis:approx}
+               |\Lambda_f(x)-f\cdot y_0|\le4\gamma
+                            \quad(\|f\|_2\le1).
+\end{equation}
+For a finite absolute convex combination take $y_0$ to be the
+contribution in the first coordinate of the kernel generators.
+Lemma~\ref{pis:key} gives the assertion simultaneously for every
+$f$. For a limit use a convergent subsequence of the corresponding
+$y_0$ in the Euclidean unit ball.
+
+Every $g\in B_{W^*}$ restricts on the kernel to a vector $f$
+of Euclidean norm at most one. Since $g-\Lambda_f$ vanishes there
+and has norm at most two, $g-\Lambda_f$ acts by $v\cdot z$ with
+$\|v\|_2\le2$. Thus the maps $x\mapsto(y_0,z)$ and
+$g\mapsto(f,v)$ take values in Euclidean balls of radii $\sqrt2$
+and $\sqrt5$ respectively and approximate evaluation within
+$4\gamma$ by \eqref{pis:approx}. For any matrix $T$ in the definition
+of $\Delta_W(\epsilon)$, test its amplification against tuples
+$x_j\in W$ and $g_i\in W^*$ with the sums of squared norms at most
+one. Apply this estimate after normalizing each nonzero term.
+The Euclidean pairing costs at most $\sqrt{10}\epsilon$ by
+Hilbert tensoring. The total error is bounded by
+\[
+          4\gamma\sum_{ij}|t_{ij}|\,\|x_j\|\|g_i\|\le4\gamma .
+\]
+
+For the other upper bound, observe that
+$\|c(z)\|_2\le\sqrt d\|z\|_2$: before averaging, each column
+can be selected at most $d$ times. Set $B=1+\gamma\sqrt d$ and
+use the Euclidean norm
+\[
+             L(y,z)=\left(\|y\|_2^2/B^2+\|z\|_2^2\right)^{1/2}.
+\]
+It is at most $\sqrt2$ on the generators. Conversely subtracting
+$(\gamma c(z),z)$ from $(y,z)$ gives
+\[
+       \|(y,z)\|_W\le\|y\|_2+B\|z\|_2\le\sqrt2\,B\,L(y,z).
+\]
+Thus the amplified operator norm is at most $2B\epsilon$,
+as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set $\gamma_d=h(1/\sqrt d)/4$ and form the Hilbert sum
+\[
+           X=\left(\bigoplus_{d\ge4}W_{d,\gamma_d}\right)_2 .
+\]
+The kernels and the quotients form Hilbert sums. For the quotient
+one takes coordinatewise minimal lifts. For any matrix the norm
+of its amplification on $X$ equals the supremum of its amplified
+norms on the blocks, by interchanging two Hilbert sums.
+
+If $\sqrt d\,t\ge1$, the first upper bound of
+Lemma~\ref{pis:finite} gives
+\[
+            \Delta_{W_{d,\gamma_d}}(t)
+                   \le\sqrt{10}\,t+h(1/\sqrt d)\le5h(t).
+\]
+If $\sqrt d\,t<1$, use the second bound to get
+\[
+            \Delta_{W_{d,\gamma_d}}(t)
+                   \le 2t+\tfrac12\sqrt d\,t\,h(1/\sqrt d)
+                   \le \tfrac52 h(t).
+\]
+Here $t\le h(t)$ by assumption. Taking suprema gives the upper
+bound, hence also the one for $\GH_X$.
+
+If $t\le1/2$, choose $d=\lceil t^{-2}\rceil$, so
+$1\le\sqrt d\,t\le\sqrt5/2$. Then
+\[
+        \Delta_X(t)\ge\tfrac9{80}h(1/\sqrt d)
+                    \ge\tfrac{9}{40\sqrt5}h(t)\ge h(t)/10.
+\]
+For $t>1/2$ use $\Delta_X(t)\ge t$. For the graph bound take
+$d=\lceil 4t^{-2}\rceil$, so $2\le\sqrt d\,t\le\sqrt5$.
+Now $\epsilon(G_d)<t$ and
+\[
+           \epsilon(G_d,X)\ge\tfrac9{80}h(1/\sqrt d)
+                        \ge\tfrac{9}{80\sqrt5}h(t)\ge h(t)/20 .
+\]
+\end{proof}
+
+\section{A logarithmic estimate for lifting through a quotient}\label{section:lift}
+
+Write $\omega(0)=0$ and $\omega(t)=t\log(8/t)$ for $0<t\le2$.
+We now give an estimate independent of the graph constructions.
+
+\begin{thm}\label{lift}
+Let $Q:W\to Z$ be a Banach space quotient with kernel $Y$.
+Suppose both $Y$ and $Z$ are isomorphic to Hilbert spaces.
+There is a homogeneous right inverse $S:Z\to W$ with
+\[
+        \|S(z)-S(z')\|\le C\omega(\|z-z'\|)\qquad(z,z'\in B_Z).
+\]
+There are homeomorphisms of the unit spheres and of the closed
+unit balls of $W$ and $Y\oplus_2 Z$ with modulus at most $C\omega$
+in both directions. They can be taken to commute with scalar phases.
+The constants can be chosen uniformly for the spaces of
+Theorem~\ref{main}.
+\end{thm}
+
+For the qualitative decomposition and earlier methods, see
+\cite[Section~3.3]{Ajiev} and \cite[Chapter~9]{BL}. For the broader
+connection between sections of quotient maps and the uniform structure
+of Banach spaces see Kalton \cite{Kalton}.
+Ajiev \cite[Theorem~3.3 and Lemma~3.2]{Ajiev} gives H\"older estimates
+from smoothness and convexity assumptions on the middle space.
+Our aim is the precise logarithmic bound from the two Hilbert end
+spaces. Proposition~\ref{lower} below shows that the logarithm is
+necessary even for just the forward map into a Hilbert space.
+
+If the quotient is zero, the claim follows from the isomorphism of $W=Y$ with a Hilbert space and radial normalization. Otherwise put Hilbert norms on $Y,Z$, allowing in the constants
+the norm equivalences and bounds for $Q$ and for lifting. Take any
+homogeneous right inverse $s$ with $\|s(z)\|\le C_0\|z\|$.
+Such a choice is possible by the open mapping theorem, choosing
+one representative of each scalar line. No regularity is needed.
+Set
+\[
+             d(z,w)=s(z)-s(w)-s(z-w)\in Y .
+\]
+This is antisymmetric. Constants denoted by $C$ may increase during the proof.
+
+\subsection{Correction on a separated set}
+
+Let $A\subset B_Z$ be $\delta$-separated, meaning that distinct
+points have distance at least $\delta$, where $0<\delta\le1$.
+We first show that there are $y_z\in Y$ for $z\in A$ with
+\begin{equation}\label{correction}
+       \|y_z-y_w-d(z,w)\|_Y
+             \le C\log(8/\delta)\|z-w\|
+                        \qquad(z,w\in A).
+\end{equation}
+Thus $z\mapsto s(z)-y_z$ is a lift of Lipschitz constant at most
+$C\log(8/\delta)$ on $A$.
+
+Suppose first $A=\{z_1,\ldots,z_N\}$ is finite with $N\ge2$,
+and abbreviate $d(z_i,z_j)=d_{ij}$. By convex separation it
+suffices to prove, for every symmetric array $w_{ij}\ge0$
+of total mass one with zero diagonal, that
+\begin{equation}\label{ls}
+ \inf_{(y_i)}\sum_{ij}w_{ij}\|d_{ij}-y_i+y_j\|_Y^2
+       \le C^2\log^2(8/\delta)\sum_{ij}w_{ij}\|z_i-z_j\|^2.
+\end{equation}
+Indeed, in coordinates indexed by unordered pairs the vectors
+of squared errors plus the positive orthant form a convex closed
+set. For closedness, fix one $y_i=0$ and take weakly convergent
+subsequences when all errors are bounded. A separating functional
+must have nonnegative coefficients in the lower-bound orientation.
+
+Use the weights as the stationary one-step law of a reversible
+Markov chain $(I_j)$, taking invariant masses $\pi_i=\sum_j w_{ij}$
+and transition probabilities $w_{ij}/\pi_i$. Omit vertices
+of zero mass. Write $Z_j=z_{I_j}$ and $E=\EE\|Z_1-Z_0\|^2$. The diagonal weights vanish, so $E\ge\delta^2$.
+We have
+\begin{equation}\label{diffuse}
+              \EE\|Z_m-Z_0\|^2\le m E .
+\end{equation}
+This follows by applying $1-r^m\le m(1-r)$ on $[-1,1]$ to the
+self-adjoint transition operator, coordinatewise on the finite
+span of the $z_i$.
+
+Take a minimizing tuple in \eqref{ls}, which exists by fixing
+one value per connected component and using weak compactness.
+Let $R$ be its root-mean-square error. If $R=0$ we are done.
+Otherwise put
+\[
+      c_{ij}=(d_{ij}-y_i+y_j)/R,\qquad
+      C_{a,b}=\sum_{j=a+1}^b c_{I_{j-1},I_j}.
+\]
+The normal equations are $\sum_j w_{ij}c_{ij}=0$ at every vertex.
+The increments are therefore martingale differences in forward
+time and also in reverse time, by reversibility and antisymmetry.
+In particular $\EE\|C_{a,b}\|_Y^2=b-a$. Use the real Hilbert
+pairing even for complex $Y$ and set
+\[
+        D_m=\frac1m\EE\langle C_{0,m},d(Z_0,Z_m)\rangle .
+\]
+The normal equations give $D_1=R$. Boundedness of $s$ on bounded
+sets gives $|D_m|\le C/\sqrt m$.
+
+By stationarity and the two martingale properties,
+\[
+  D_m=\frac1{2m}\EE\langle C_{0,2m},
+                       d(Z_0,Z_m)+d(Z_m,Z_{2m})\rangle .
+\]
+For example the second half of $C_{0,2m}$ has zero conditional
+mean given the first half of the path, and the same holds after
+reversal. On subtracting $D_{2m}$ the second argument becomes
+\[
+       s(Z_0-Z_{2m})-s(Z_0-Z_m)-s(Z_m-Z_{2m}).
+\]
+This vector is in $Y$. By \eqref{diffuse} and the bound on $s$,
+its root-mean-square norm in $Y$ is at most $C\sqrt{mE}$.
+Consequently $|D_m-D_{2m}|\le C\sqrt E$ by Cauchy--Schwarz.
+Telescope from $m=1$ up to the first power of two at least
+$\delta^{-2}$. The final error is at most $C\delta\le C\sqrt E$,
+which proves \eqref{ls}.
+
+For nonempty arbitrary $A$ fix one $y_z=0$ at a base point, and apply the finite case on subsets containing that point. The empty case is vacuous. All other $y_w$ can be
+restricted to a common weakly compact ball by \eqref{correction}
+with this base point. The pair constraints are weakly closed.
+Compactness of the product and the finite case give the result.
+
+\subsection{Compatible lifts at all scales}
+
+For $j\ge0$ put $\delta_j=\exp(-B^j)$, for a constant $B>1$
+specified below. Choose increasing maximal $\delta_j$-separated
+sets $A_j$ in $B_Z$, including zero, by extending each previous
+set. They are $\delta_j$-nets. On each $A_j$ we have a lift
+$r_j$ vanishing at zero of Lipschitz constant at most $C B^j$,
+by subtracting its value at zero in the preceding construction.
+
+Begin with $S_0=r_0$. Given a lift $S_{j-1}$ of Lipschitz
+constant $L_{j-1}$, the map $S_{j-1}-r_j$ on $A_{j-1}$ takes values
+in $Y$. By Kirszbraun's theorem for Hilbert spaces, applied over the
+reals, it extends to $A_j$ into $Y$ with the same Lipschitz constant
+in the Hilbert norms. Add this extension to $r_j$ to obtain $S_j$.
+Thus $S_j$ agrees with the previous lift, and
+\[
+           L_j\le K L_{j-1}+C(1+K)B^j,
+\]
+where $K$ allows for the norm equivalence on $Y$. Choose $B>2K+2$.
+Summing the recurrence gives $L_j\le C'B^j$.
+
+The common map on the union of the nets has modulus bounded by
+$C\omega$. Indeed choose for each point $z$ of the union
+approximants $z_j\in A_j$ within $\delta_j$, taking $z$ itself
+whenever possible. The difference between its value and that at
+$z_j$ is at most
+\[
+        C\sum_{l\ge j} B^{l+1}\delta_l\le C_B B^j\delta_j
+\]
+by telescoping. For two points at distance $t>0$ take the least
+$j\ge0$ with $\delta_j\le t$. Their approximants in $A_j$ are at
+distance at most $3t$, and $B^j\le C_B\log(8/t)$. This proves
+the assertion. The lift extends continuously to $B_Z$ and remains
+a right inverse by continuity of $Q$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{lift}]
+Average the continuous lift $R$ over the scalar phases,
+using $\int \overline\lambda R(\lambda z)\,d\lambda$ with normalized
+Haar measure. This preserves the estimate and gives a phase-equivariant
+lift. Extend its restriction to the unit sphere by positive
+homogeneity, calling the result $S$. To check the modulus, if
+$\|z\|\ge\|w\|=r>0$ and $t=\|z-w\|$, the change in radii costs
+at most $Ct$, while the angular term is at most
+$Cr\omega(\min(2,2t/r))\le C'\omega(t)$ on the unit ball.
+The case $r=0$ is immediate. The same argument applies after any
+fixed change to equivalent norms, by rescaling bounded balls.
+
+The homogeneous bijections
+\[
+     x\mapsto(x-S(Qx),Qx),\qquad (y,z)\mapsto y+S(z)
+\]
+are inverse to one another and have the indicated modulus up
+to constants on the unit balls. Each has norm bounded above and
+away from zero on its unit sphere, by homogeneity and boundedness
+of the inverse there. Radial normalization therefore gives inverse
+homeomorphisms of the spheres with the same estimates up to constants.
+If the end spaces have only equivalent Hilbert norms, compose with
+the radially normalized isomorphism onto the Hilbert sphere.
+Extend radially as above for the assertion about the balls.
+All constants depend only on the indicated bounds for the exact
+sequence, which are absolute in Theorem~\ref{main}.
+\end{proof}
+
+\subsection{The logarithm is necessary}
+
+\begin{prop}\label{lower}
+There is a separable twisted Hilbert space $W$ such that every
+uniform embedding $F:S_W\to H$ into any Hilbert space satisfies
+\[
+       \sup_{\|x-y\|\le t}\|F(x)-F(y)\|
+                        \ge c_F\,t\log(8/t)
+\]
+for all sufficiently small $t>0$, with $c_F>0$.
+\end{prop}
+\begin{proof}
+We use the logarithmic map of Kalton and Peck \cite{KP}.
+On $\ell_2^n$ put $\Omega(z)_j=z_j\log(\|z\|_2/|z_j|)$,
+with zero entries left zero. For unit $f,z$,
+\[
+       |f\cdot\Omega(z)-\Omega(f)\cdot z|
+               \le\sum_{j:f_j z_j\ne0}|f_jz_j|
+                       \big|\log(|f_j|/|z_j|)\big|\le1 .
+\]
+On pairs $(y,z)$ use the unit ball that is the closed absolute
+convex hull of $(y,0)$ with $\|y\|_2\le1$ and $(\Omega(z),z)$
+with $\|z\|_2=1$. As before the quotient is Hilbertian and the
+functionals $(f,-\Omega(f))$ for unit $f$ show that the kernel is
+isometrically Hilbertian. Here a dot denotes the bilinear pairing
+over either field. For the last scalar bound use
+$ab|\log(a/b)|\le |a^2-b^2|/2$ for $a,b>0$ and sum.
+The block projection onto $z$ is contractive and sends
+$(\Omega(z),z)$ to $z$ with no increase or loss of norm.
+Take $W$ to be the Hilbert sum of these blocks over $n\ge2$.
+
+For $\sigma\in\{-1,1\}^n$ put $r_n=\|(0,\sigma)\|$ in that block.
+This is independent of the signs by symmetry. Testing against
+$f=\sigma/\sqrt n$ in the preceding functionals gives
+$r_n\ge\sqrt n\log(\sqrt n)$. The points $x_\sigma=(0,\sigma)/r_n$
+are antipodal on opposite vertices, and adjacent vertices have
+distance $2/r_n$, since $\Omega(e_j)=0$. Write $\sigma^{(j)}$ for
+the sign change at $j$. For any Hilbert-valued mapping $u$ on the
+cube with uniform probability,
+\[
+      \EE\|u(\sigma)-u(-\sigma)\|^2
+               \le\sum_{j=1}^n\EE\|u(\sigma)-u(\sigma^{(j)})\|^2 .
+\]
+Indeed a Walsh coefficient on a set $A$ contributes four times
+its squared norm on the left for odd $|A|$, zero otherwise, and
+$4|A|$ times its squared norm on the right. For $u(\sigma)=F(x_\sigma)$
+the left side is bounded away from zero by uniform continuity of
+the inverse. The modulus of $F$ at $t_n=2/(\sqrt n\log(\sqrt n))$
+is therefore at least $c/\sqrt n$. For $n=4^j$, $t_n\log(8/t_n)$ is comparable to $1/\sqrt n$ and the ratios of consecutive $t_{4^j}$ are bounded away from zero. Monotonicity between these scales gives the claim for every sufficiently small $t>0$.
+\end{proof}
+
+\subsection{The optimal leading constant for a section}
+
+For the particular norm just constructed we can also determine the
+leading constant in the lifting problem. All logarithms are natural.
+Write $Q:W\to Z=(\bigoplus_{n\ge2}\ell_2^n)_2$ for the quotient
+and put
+\[
+  \omega_S(t)=\sup\{\|S(x)-S(y)\|:x,y\in B_Z,\ \|x-y\|\le t\}.
+\]
+\begin{thm}\label{leading}
+For every right inverse $S:B_Z\to W$ of $Q$,
+\[
+ \liminf_{t\downarrow0}\frac{\omega_S(t)}{t\log(1/t)}\ge 1 .
+\]
+There is a homogeneous right inverse $S_0$ on $Z$ preserving norms
+pointwise for which the quotient in this display converges to one.
+\end{thm}
+
+\begin{proof}
+If $D=\omega_S(2)$ is infinite then so is $\omega_S(t)$ at every
+positive scale, by subdividing line segments in the ball.
+Otherwise fix $0<t\le1/2$ and let $n=\lfloor 4/t^2\rfloor$.
+In the $n$th block take $z_\sigma=(t/2)\sigma$ for
+$\sigma\in\{-1,1\}^n$. Put
+$u(\sigma)=S(z_\sigma)-(0,z_\sigma)$, using zero outside that block
+in the second term. These vectors belong to the Hilbert kernel.
+On every edge the difference of the second terms has norm $t$.
+For opposite vertices the same difference has norm $t r_n$,
+where $r_n\ge\sqrt n\log(\sqrt n)$ as above. The Hilbert cube
+inequality, applied in the kernel, gives
+\[
+ t\sqrt n\log(\sqrt n)-D
+ \le \big(\EE\|u(\sigma)-u(-\sigma)\|^2\big)^{1/2}
+ \le \sqrt n\big(\omega_S(t)+t\big).
+\]
+Since $\sqrt n$ is asymptotic to $2/t$, this proves the lower
+estimate. The section is fixed as $t$ decreases.
+
+For the upper estimate use $S_0(z)_n=(\Omega(z_n),z_n)$.
+This vector has block norm $\|z_n\|_2$ by the choice of ball
+and the quotient inequality. Thus the formula defines a
+norm-preserving homogeneous right inverse on the whole sum.
+
+Here is a dimension-free estimate for its increments. In a Hilbert
+space, including the scalar field, put $\Phi(v)=v\log\|v\|$ and
+$\Phi(0)=0$. Write $\log_+ u=\max(0,\log u)$, with $\log_+0=0$.
+For $\|h\|=r>0$ we have
+\[
+ \big\|\Phi(x+h)-\Phi(x)-\Phi(h)-h\log_+(\|x\|/r)\big\|\le6r .
+\]
+Scaling reduces to $r=1$. If $\|x\|\le2$, the bound follows from
+$3\log 3+2\log 2+\log 2<6$. If $\|x\|>2$, the expression inside
+the norm equals $(x+h)\log(\|x+h\|/\|x\|)$, with the logarithm
+bounded in absolute value by $2/\|x\|$.
+
+Apply this estimate in a block and coordinatewise. Since
+$\Omega(x)=\Phi(x)-(\Phi(x_j))_j$, the defect
+$\Omega(x+h)-\Omega(x)-\Omega(h)$ differs in Euclidean norm by
+at most $12r$ from
+\[
+       \big(h_j(L-L_j)\big)_j,\qquad
+       L=\log_+(\|x\|/r),\qquad L_j=\log_+(|x_j|/|h_j|).
+\]
+Terms with $h_j=0$ are taken as zero. The elementary estimate
+$\log_+ u\le u/e$ gives
+\[
+ \left(\sum_j |h_j|^2(L_j-L)_+^2\right)^{1/2}
+ \le e^{-1-L}\|x\|\le r/e .
+\]
+The remaining terms have norm at most $rL$. Subtracting the lift
+of $h$ leaves exactly this defect in the kernel. Thus the block
+increment costs at most $r(L+13+1/e)$.
+
+Finally take $x,x+h\in B_Z$, $R=\|h\|\in(0,1)$, and
+$r_n'=\|h_n\|_2$. With $L_n=\log_+(\|x_n\|_2/r_n')$ and
+$A=\log(1/R)$, the same computation gives
+\[
+  \left(\sum_n (r_n')^2 (L_n-A)_+^2\right)^{1/2}
+       \le e^{-1-A}\|x\|\le R/e ,
+\]
+again omitting zero increments. Summing the block estimates in
+$\ell_2$ gives $\|S_0(x+h)-S_0(x)\|\le R(\log(1/R)+13+2/e)$.
+The right side increases for $0<R<1$. Taking the supremum for
+$R\le t$ and using the first part proves the limit.
+\end{proof}
+
+\begin{cor}\label{budget}
+For $1\le B\le\infty$ let $\mu_B(t)$ be the infimum of $\omega_S(t)$
+over right inverses on $B_Z$ with $\sup_{B_Z}\|S\|\le B$. Write
+$L=\log(1/t)$. As $t\downarrow0$, uniformly in $B$,
+\[
+   \frac{\mu_B(t)}{t}=\max\{L-B,L/2\}+O(1)
+\]
+where the maximum is understood to be $L/2$ if $B=\infty$.
+In particular, allowing the section to vary with the scale changes
+the unrestricted leading constant from one to one half.
+More explicitly, for $0<t\le1/2$ and $H=\max\{L-B,L/2\}$,
+\[
+   H-2\le\frac{\mu_B(t)}{t}\le H+14+2/e .
+\]
+\end{cor}
+\begin{proof}
+Use the same $n=\lfloor4/t^2\rfloor$ and let $w=\omega_S(t)$.
+When $w=\infty$ the lower bound is automatic. Otherwise subdivision into equal segments gives $D\le\lceil2/t\rceil w$.
+The cube inequality in the preceding proof therefore yields
+\[
+  \frac wt\ge
+  \frac{\log(\sqrt n)-1}{1+\lceil2/t\rceil/\sqrt n}
+  =L/2+O(1).
+\]
+If $B\le L/2$, using $D\le2B$ instead gives
+$w/t\ge\log(\sqrt n)-1-2B/(t\sqrt n)\ge L-B-O(1)$,
+since $2/(t\sqrt n)=1+O(t^2)$ and $t^2L$ is bounded.
+For the explicit lower error use $\log\sqrt n\ge L$,
+$2/(t\sqrt n)\le1+t^2/4$ and $\lceil2/t\rceil/\sqrt n\le1+t$,
+which follow from $4/t^2-1\le n\le4/t^2$ for $t\le1/2$.
+The first lower bound is at least $(L-1)/(2+t)$ when $L\ge1$,
+and the second is at least $L-B-1-Bt^2/4$ for $B\le L/2$.
+Using $tL\le1/e$ and $w\ge0$ gives the stated error.
+
+For the converse let $J:Z\to\ker Q$ be the isometry identifying the
+two copies of the Hilbert sum, so $(Jz)_n=(z_n,0)$. Take
+$a=\min(B-1,L/2)$ and use $S_t=S_0-aJ$. Its norm on the ball is at
+most $1+a\le B$. For an increment $h$ with $R=\|h\|\le t$ the
+coordinate factors $L_n-L_{n,j}$ in the preceding proof become
+$L_n-L_{n,j}-a$, where $L_{n,j}$ denotes the scalar logarithm $L_j$
+in block $n$. As $0\le a\le L/2$,
+\[
+ |L_n-L_{n,j}-a|
+ \le L-a+(L_n-L)_++(L_{n,j}-L_n)_+ .
+\]
+In the Euclidean norm weighted by the entries of $h$, the three terms
+cost at most $(L-a)R$, $t/e$ and $R/e$, respectively, by the two
+positive-part estimates above. Adding the radial errors and the lift
+of $h$ gives $\omega_{S_t}(t)\le t(L-a+13+2/e)$.
+Now $L-a=\max\{L-B+1,L/2\}$, which gives the uniform estimate.
+The upper bounds already use homogeneous sections. Hence imposing
+homogeneity gives the same asymptotic formula.
+\end{proof}
+
+\section{The same leading term for the two curvature tests}\label{sec:kp}
+
+Write $V_n$ for the $n$th logarithmic block used to construct
+$W$ above. The calculation also gives a result for the classical
+Kalton--Peck space. The relevant norm matters for the constants.
+
+\subsection{One extension in place of a sum of extensions}
+
+The coordinate projections between the $V_n$ are contractions.
+Indeed, on a lift of a unit vector $z$, with $s=\|Pz\|_2>0$,
+coordinate truncation gives
+\[
+ (P\Omega(z),Pz)=(\Omega(Pz),Pz)+\log(1/s)(Pz,0),
+\]
+of norm at most $s(1-\log s)\le1$. The case $s=0$ and the kernel
+generators are immediate. Inclusions by zero padding are contractions
+on the generators as well. Hence the inclusions are isometries.
+Denote by $V$ the completion of their increasing union.
+
+This gives a norm on the usual Kalton--Peck model
+\[
+     Z_2=\{(y,z): z\in\ell_2,\ y-\Omega(z)\in\ell_2\}.
+\]
+In fact, on finite pairs we have
+\[
+ \tfrac13\big(\|z\|_2+\|y-\Omega(z)\|_2\big)
+ \le\|(y,z)\|_V\le\|z\|_2+\|y-\Omega(z)\|_2 .
+\]
+For the upper estimate subtract the lift. For the lower one use
+the quotient and the norm-one tests $(f,-\Omega(f))$ above,
+together with
+$|f\cdot\Omega(z)-\Omega(f)\cdot z|\le\|f\|_2\|z\|_2$.
+Finite pairs are dense in the usual complete quasi-normed model
+\cite{KP,SS}. For a tail projection $P$ with $s=\|Pz\|_2>0$,
+the error between $P\Omega(z)$ and $\Omega(Pz)$ has norm
+$s\log(\|z\|_2/s)\to0$. Our coordinate order is reversed
+relative to \cite{SS}.
+
+\begin{prop}\label{kp-lift}
+The quotient $V\to\ell_2$ satisfies Theorem~\ref{leading} and
+Corollary~\ref{budget}, including the explicit errors.
+Moreover for $1\le B\le\infty$ and $t>0$ its infimum
+$\mu_{B,V}(t)$ is attained and equals
+$\sup_{n\ge2}\mu_{B,V_n}(t)$ for the corresponding finite quotients.
+\end{prop}
+\begin{proof}
+For lower estimates restrict to the first $n$ coordinates in
+the quotient and project the values to $V_n$. This also proves
+the inequality $\ge$ for the infima. For upper estimates use the
+same maps on the finite sequences, now with just one block.
+Their bounds are independent of dimension and the maps at any
+fixed choice of the shift are consistent under zero padding.
+They extend by continuity on every bounded set.
+
+Fix $B,t$ and take sections in $V_n$ within $1/n$ of the finite
+infima. Precompose with the projection onto the first $n$
+coordinates and include the values in $V$. If $B=\infty$,
+subtract the value at zero. The resulting maps are uniformly
+bounded, by subdivision into $\lceil 1/t\rceil$ equal steps
+from zero and comparison with the canonical lift of oscillation
+at most two. The space $V$ is reflexive as an extension of
+Hilbert spaces. Take a subnet converging pointwise weakly, by
+compactness of a product of weakly compact balls. Its limit
+is a section since the projected arguments converge in norm.
+Weak lower semicontinuity preserves the budget and bounds the
+oscillation by the supremum of the finite infima. No continuity
+of this minimizing section is asserted.
+\end{proof}
+
+\begin{thm}\label{kp-rate}
+Over either scalar field, for $X=V$ or $W$, as $t\downarrow0$,
+\[
+ \Delta_X(t)=t\log(1/t)+O(t),\qquad
+ \GH_X(t)=t\log(1/t)+O(t).
+\]
+In particular both leading coefficients equal that for a single
+section of the given quotient. The two spaces give identical values
+of each modulus at every scale.
+\end{thm}
+
+For the complex space Shakhmurov and Shahmurov
+\cite[Section~10]{SS} give the power bounds
+$\Delta_{Z_2}(t)\le C_\theta t^\theta$ for every $0<\theta<1$.
+Their subsequent estimates \cite[Theorem~E.1, (E.4)--(E.7)]{SS2}
+already yield the logarithmic order for $\Delta$ up to constants.
+Indeed the distortion in their interpolation subquotient is
+$O((1-\theta)^{-1})$. Apply the power bound on the model before
+transferring it and take $\theta=1-1/\log(1/t)$ for small $t$.
+Their Fourier and Walsh tests give the matching order from below.
+Our objective here is the coefficient in the specified norm, for
+both matrices and graphs.
+
+For any fixed finite matrix the amplification norm on $V$ is the
+supremum of the block amplification norms, by density.
+The same is true on $W$ by interchanging two Hilbert sums.
+The assertion also holds on the mean-zero subspaces, by simultaneous
+truncation, which preserves the mean. This proves the last assertion
+of Theorem~\ref{kp-rate}.
+
+\subsection{A scalar derivative estimate}
+
+\begin{lem}\label{strip}
+Let $F$ be bounded and analytic in $|\operatorname{Im}w|<1/2$,
+continuous on the closed strip, of modulus at most one on the
+two boundary lines and at most $t$ on the real axis, $0<t\le1$.
+Then
+\[
+     |F'(0)|\le 2t\,\operatorname{arsinh}(1/t).
+\]
+\end{lem}
+\begin{proof}
+Multiply $F$ by a phase to make $F'(0)$ nonnegative real.
+Set $g(w)=(F(w)+\overline{F(\bar w)})/(2t)$. Then $g$
+takes values in $[-1,1]$ on the real axis and has modulus at most
+$1/t$ on the outer lines. Put $A=\operatorname{arsinh}(1/t)$.
+If $2g=\zeta+\zeta^{-1}$ and $|\zeta|\ge1$, the outer lines
+give $|\zeta|\le1/t+\sqrt{1+t^{-2}}=e^A$. No analytic choice
+of root is needed. The expression $\zeta^k+\zeta^{-k}$ is a
+polynomial in $g$, bounded by $2$ on the real line and
+$2e^{kA}$ on the outer lines. The three-lines theorem on each
+half-strip gives the bound $2e^{2kA|\operatorname{Im}w|}$.
+Where $|\zeta|>1$, take $k$th roots and let $k$ tend to infinity.
+Thus $1\le|\zeta|\le e^{2A|\operatorname{Im}w|}$ everywhere, so
+$|\operatorname{Im}g(iu)|\le\sinh(2A|u|)$. Divide by $|u|$
+and use $g'(0)=|F'(0)|/t$.
+\end{proof}
+
+\begin{proof}[Upper estimates in Theorem~\ref{kp-rate}]
+Work in one block $V_n$. Let $T=(T_{ij})$ be admissible for
+$\Delta$ at $t$. Write $z=(z_j)$ and $f=(f_i)$ for tuples
+of Euclidean vectors, each tuple of Euclidean norm one. Set
+\[
+ u_{jk}(w)=z_{jk}\left(\frac{|z_{jk}|}{\|z_j\|_2}\right)^{2iw},
+ \qquad
+ v_{ik}(w)=f_{ik}\left(\frac{|f_{ik}|}{\|f_i\|_2}\right)^{-2iw},
+ \qquad
+ F(w)=\sum_{ijk}T_{ij}v_{ik}(w)u_{jk}(w).
+\]
+Zero entries stay zero. This finite exponential sum is bounded
+on the strip. On the real line the Euclidean row lengths are
+unchanged, so $|F|\le t$. At height $1/2$ the $\ell_\infty$
+norm of each row of $u$ and the $\ell_1$ norm of each row of $v$
+are the initial Euclidean lengths. At height $-1/2$ the roles
+reverse. The regular norm therefore bounds $|F|$ by one
+on both lines. For real matrices we use here only that the scalar
+Hilbert norm is unchanged by complexification.
+
+Applying Lemma~\ref{strip} and differentiating at zero gives
+\[
+ \left|\sum_i\big(f_i\cdot(T\Omega(z))_i-
+             \Omega(f_i)\cdot(Tz)_i\big)\right|\le tA,
+ \qquad A=\operatorname{arsinh}(1/t),
+\]
+where $\Omega$ acts rowwise.
+Replacing the second pairing by $f_i\cdot\Omega((Tz)_i)$ costs
+at most $\sum_i\|f_i\|_2\|(Tz)_i\|_2\le t$. Taking the
+supremum in $f$ shows
+\[
+       \|T\Omega(z)-\Omega(Tz)\|_2\le t(A+1).
+\]
+Thus on tuples of lifts the amplified norm ratio is at most
+$t(A+2)$, by subtracting the lift of $Tz$ and using homogeneity.
+On kernel tuples it is at most $t$.
+
+It suffices by convexity to use a generator in each row, scaled
+by the input norm of that row. Indeed we can take the product
+of the finite convex combinations and pass to limits. The two
+types of rows have disjoint supports in the row index. Their
+squared input norms therefore add. By Cauchy--Schwarz,
+\[
+   \Delta_X(t)\le t\sqrt{1+(A+2)^2}.
+\]
+Since $\GH_X(t)\le2\Delta_X(t/2)$ and $A=\log(1/t)+O(1)$,
+this proves both upper bounds.
+\end{proof}
+
+\subsection{From weighted averages to simple graphs}
+
+\begin{lem}\label{simple}
+For every Banach space $X$ and $0<t\le1$, $\GH_X(t)$ is unchanged
+if normalized graph adjacencies are replaced by all finite symmetric
+stochastic matrices with scalar norm at most $t$ on mean-zero vectors.
+\end{lem}
+\begin{proof}
+Only approximation by graphs is needed. Fix such a matrix $P$
+on $r$ labels. Mix it with a proportion $\eta\in(0,1)$ of uniform
+averaging, obtaining $P'$ with nonconstant norm at most $(1-\eta)t$.
+For primes $q$ form symmetric integers $m_{ij}$ by rounding
+$(q+1)P'_{ij}$ down off the diagonal and filling the diagonal
+to give row sums $q+1$. Then $m/(q+1)\to P'$. Since $r$ is fixed,
+convergence holds also for the amplifications, by the regular norm.
+
+Use vertices $(i,u)$ with $u\in\mathbb F_q^2$. Fix an ordering of
+the $q+1$ lines through zero. Join $(i,u)$ to $(j,v)$ if $v-u$
+is nonzero and belongs to one of the first $m_{ij}$ lines.
+This gives a simple undirected graph of degree $(q+1)(q-1)$,
+even when some $m_{ii}$ are positive.
+
+On functions constant in each fiber the normalized adjacency
+acts by $m/(q+1)$. For a nontrivial additive character of
+$\mathbb F_q^2$, precisely one line lies in its kernel. The sum
+of the character over the nonzero part of a line is $q-1$
+on this line and $-1$ on every other line. Hence on that character
+the matrix entries are $(q d_{ij}-m_{ij})/(q^2-1)$, where $d_{ij}$
+indicates selection of the kernel line. Its scalar norm is at
+most $rq/(q^2-1)$. The characters form an orthogonal basis, so
+for all large $q$ the norm off the constants is strictly less
+than $t$. This also ensures connectivity and non-bipartiteness.
+Test mean-zero $X$-valued tuples constant in each fiber, let
+$q\to\infty$ and then $\eta\downarrow0$.
+\end{proof}
+
+\begin{proof}[Lower estimates in Theorem~\ref{kp-rate}]
+Use the flat Walsh test of \cite[(E.7)]{SS2} with a choice of
+lift that retains the linear term in the estimate. Let $H$ be a
+symmetric sign matrix of order $n$ satisfying $H^2=nI$, where
+$2\le n\le t^{-2}$. Put $z_j=H_{j,\cdot}/\sqrt n$,
+$L_n=\log\sqrt n$ and $u_j=(L_n z_j,z_j)$. These are unit lifts
+in $V_n$. The matrix $T=tH/\sqrt n$ has regular norm
+$t\sqrt n\le1$ and scalar norm $t$. Its output in row $i$ is
+$t(L_n e_i,e_i)$, of norm exactly $t(L_n+1)$. Indeed $(e_i,e_i)$
+as a functional has norm at most one by testing the generators
+and using $s(1-\log s)\le1$ on $[0,1]$ with the continuous
+value at zero. The opposite estimate follows by the triangle
+inequality.
+
+For the graph lower estimate take two signs per label and set
+\[
+ P_{(i,\sigma),(j,\tau)}
+      =\frac{1+\sigma\tau\,t\sqrt n\,H_{ij}}{2n}.
+\]
+This symmetric stochastic matrix averages on the even subspace
+and acts as $T$ on the odd subspace. Apply Lemma~\ref{simple}
+to the mean-zero tuple $\tau u_j$. Both moduli are therefore
+at least $t(1+\log\sqrt n)$. The largest power of two below
+or equal to $t^{-2}$ proves the theorem for small $t$, by
+tensoring the order-two Walsh matrix.
+\end{proof}
+
+In fact both lower bounds can be written
+$t(\log(1/t)+1-o(1))$. Besides order two one may use order
+twelve. To see this, index a symmetric matrix $C$ by
+$\{\infty\}\cup\mathbb F_5$, with zero diagonal, ones off the
+diagonal in the infinite row and column, and entries $+1$ for
+differences $\pm1$ and $-1$ for differences $\pm2$ on the
+remaining off-diagonal positions. Direct multiplication gives
+$C^2=5I$. Then
+\[
+  \begin{pmatrix} C+I&C-I\\ C-I&-C-I\end{pmatrix}
+\]
+is symmetric with sign entries and square $12I$. Tensor products
+give every order $2^a12^b$ for nonnegative integers $a,b$.
+Since $\log_2 12$ is irrational, a fixed finite initial segment
+of its multiples modulo one meets every arc of any prescribed
+positive length, by density and compactness. Approximate
+$\log_2(t^{-2})$ from below by $a+b\log_2 12$, first choosing
+$b$ from this segment and then $a$, nonnegative for small $t$.
+This gives the refinement. We do not determine the next term
+of either modulus.
+
+\section*{Proof coverage and contributions}
+The program \texttt{verify.py} checks finite signed forests, a cyclic
+negative control and identities for rational Markov chains.
+The program \texttt{verify\_leading.py} tests the increment estimates,
+the cube bounds and the size constraint in Corollary~\ref{budget} on
+finite data. Its real and complex calculations use floating point.
+The program \texttt{verify\_curvature.py} checks the signed kernels
+and graph constructions exactly in finite cases and checks the strip
+calculation numerically.
+These tests do not establish the graph existence, the limiting
+statements or the optimal constants.
+The \href{https://github.com/WillyNilsson/TwistedHilbertModuli}{companion repository}
+contains the manuscript and the checks. The general theorems are proved
+in the text.
+
+Willy Nilsson directed the research and takes responsibility for this
+article. OpenAI ChatGPT and Codex contributed substantially to the
+mathematical arguments, writing, critical review and computational
+checks. The article makes no claim of historical priority.
+
+An \href{https://github.com/WillyNilsson/ResearchReplay/blob/018b7a18d4fbcd0844a98c25891f665fa14e4a49/banach-geometry/embeddings/source/moduli.tex}{earlier draft} contains the curvature and sphere arguments.
+Theorem~\ref{leading}, Corollary~\ref{budget} and
+Section~\ref{sec:kp} were added for this edition.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Ajiev} S.~S.~Ajiev,
+\href{https://emj.enu.kz/index.php/main/article/download/561/365/902}{\emph{H\"older analysis and geometry on Banach spaces: homogeneous homeomorphisms and commutative group structures, approximation and Tzar'kov's phenomenon. Part I}},
+Eurasian Math. J. \textbf{5} (2014), no.~1, 7--60.
+\bibitem{BL} Y.~Benyamini and J.~Lindenstrauss,
+\emph{Geometric nonlinear functional analysis, Vol.~1},
+Amer. Math. Soc. Colloq. Publ. \textbf{48} (2000).
+\bibitem{Bordenave} C.~Bordenave,
+\emph{A new proof of Friedman's second eigenvalue theorem and its extension to random lifts},
+\href{https://arxiv.org/abs/1502.04482v4}{arXiv:1502.04482v4}, Theorem~1.
+\bibitem{CW} Q.~Cheng and Z.~Wang,
+\emph{A super-reflexive Banach space whose unit sphere does not uniformly embed into Hilbert space},
+\href{https://arxiv.org/abs/2612.22918v2}{arXiv:2612.22918v2}, 2026.
+\bibitem{FF} G.~Fantato and V.~Ferenczi,
+\emph{Bi-H\"older maps between spheres of Banach spaces via complex interpolation of families},
+\href{https://arxiv.org/abs/2612.37423v1}{arXiv:2612.37423v1}, 2026.
+\bibitem{Hamad} S.~Hamad,
+\emph{Coarse embeddings of graphs of large girth into a superreflexive Banach space},
+\href{https://hexagonmath.org/2612.02179v2}{hexagon:2612.02179v2}, 2026.
+\bibitem{Johnson} T.~Johnson,
+\emph{Exchangeable pairs, switchings, and random regular graphs},
+\href{https://arxiv.org/abs/1112.0704v5}{arXiv:1112.0704v5}, Theorem~11.
+\bibitem{Kalton} N.~J.~Kalton, \emph{The uniform structure of Banach spaces},
+Math. Ann. \textbf{354} (2012), 1247--1288.
+\href{https://doi.org/10.1007/s00208-011-0743-3}{doi:10.1007/s00208-011-0743-3}.
+\bibitem{KP} N.~J.~Kalton and N.~T.~Peck,
+\emph{Twisted sums of sequence spaces and the three space problem},
+Trans. Amer. Math. Soc. \textbf{255} (1979), 1--30. \href{https://doi.org/10.1090/S0002-9947-1979-0542869-X}{doi:10.1090/S0002-9947-1979-0542869-X}.
+\bibitem{PisierCurved} G.~Pisier,
+\emph{Complex interpolation between Hilbert, Banach and operator spaces},
+Mem. Amer. Math. Soc. \textbf{208} (2010), no.~978, vi+78 pp.
+Numbering as in \href{https://arxiv.org/abs/0802.0476v5}{arXiv:0802.0476v5}.
+\bibitem{SS} V.~Shakhmurov and R.~Shahmurov,
+\emph{The Kalton--Peck space disproves Rubio de Francia's conjecture},
+\href{https://arxiv.org/abs/2611.33556v1}{arXiv:2611.33556v1}, 2026.
+\bibitem{SS2} V.~Shakhmurov and R.~Shahmurov,
+\emph{When do vector-valued Fourier series converge almost everywhere?},
+\href{https://arxiv.org/abs/2612.23591v1}{arXiv:2612.23591v1}, 2026.
+\end{thebibliography}
+\end{document}

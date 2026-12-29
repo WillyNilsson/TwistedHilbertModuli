@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "run": "verify.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_leading.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_curvature.py",
+      "timeout_seconds": 180
+    }
+  ]
+}
