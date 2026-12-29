@@ -96,7 +96,25 @@ def check_graph(p, q):
                 {j: (q-1)*k for j, k in enumerate(m[i])})
             adjacency[v] = neighbors
     assert all(v in adjacency[w] for v in adjacency for w in adjacency[v])
-    return len(adjacency)
+    # Count components and test bipartiteness by assigning colors on edges.
+    colors = {}
+    components = 0
+    two_colorable = True
+    for start in adjacency:
+        if start in colors:
+            continue
+        colors[start] = 0
+        components += 1
+        pending = [start]
+        while pending:
+            vertex = pending.pop()
+            for u in adjacency[vertex]:
+                if u not in colors:
+                    colors[u] = 1 - colors[vertex]
+                    pending.append(u)
+                elif colors[u] == colors[vertex]:
+                    two_colorable = False
+    return len(adjacency), components, two_colorable
 
 
 def check_strip(h, rng, real):
@@ -105,6 +123,11 @@ def check_strip(h, rng, real):
     scale = rng.uniform(.25, 1)
     t = scale/math.sqrt(n)
     matrix = [[s*scale/n for s in row] for row in h]
+    if not real:
+        # Unitary diagonal multipliers preserve both scalar bounds.
+        phases = [cmath.exp(1j*rng.uniform(-3, 3)) for _ in range(2*n)]
+        matrix = [[v*phases[i]*phases[n+j] for j, v in enumerate(row)]
+                  for i, row in enumerate(matrix)]
     def size(row):
         return math.sqrt(sum(abs(z)**2 for z in row))
     def norm(rows):
@@ -159,8 +182,22 @@ def main():
     print("PASS 15 exact signed kernels in orders 2, 4, 8, 12, 24")
     kernels = [signed(a, F(1)), signed(a, F(2, 3)), signed(b, F(7, 8)),
                [[F(x, 12) for x in row] for row in ((7, 3, 2), (3, 5, 4), (2, 4, 6))]]
-    tests = [check_graph(p, q) for q in (2, 3, 5, 7, 11) for p in kernels]
-    print("PASS", len(tests), "exact graph constructions through", max(tests), "vertices")
+    tests = {(j, q): check_graph(p, q)
+             for q in (2, 3, 5, 7, 11) for j, p in enumerate(kernels)}
+    print("PASS", len(tests), "exact graph constructions through",
+          max(r[0] for r in tests.values()), "vertices")
+    # Negative control. For q too small the rounding can split the graph.
+    assert tests[2, 2][1] == tests[2, 3][1] == 8
+    # Positive control at t = 3/4. The order-two kernel of amplitude one
+    # has squared nonconstant spectral norm 1/2 by H^2 = 2I. Mix in 1/3
+    # of averaging. At prime 11, rounding is exact and the fiber bound
+    # lies below the nonconstant scalar norm of the diluted label matrix.
+    assert F(1, 2) < F(3, 4)**2
+    assert all(3*x == 2*y + F(1, 4) and (12*x).denominator == 1
+               for u, v in zip(kernels[1], kernels[0]) for x, y in zip(u, v))
+    assert F(4*11, 11**2 - 1)**2 < F(2, 9) < F(3, 4)**2
+    assert tests[1, 11] == (484, 1, False)
+    print("PASS small-prime negative controls and exact mixed graph at q=11")
     for h in (a, b, c):
         for real in (False, True):
             for _ in range(24):

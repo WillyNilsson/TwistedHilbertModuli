@@ -845,7 +845,10 @@ $\sup_{n\ge2}\mu_{B,V_n}(t)$ for the corresponding finite quotients.
 \begin{proof}
 For lower estimates restrict to the first $n$ coordinates in
 the quotient and project the values to $V_n$. This also proves
-the inequality $\ge$ for the infima. For upper estimates use the
+the inequality $\ge$ for the infima. In the fixed-section bound
+choose $n=\lfloor4/t^2\rfloor$ at scale $t$. The projected
+oscillation at two is bounded by that of the original section,
+independently of $n$. For upper estimates use the
 same maps on the finite sequences, now with just one block.
 Their bounds are independent of dimension and the maps at any
 fixed choice of the shift are consistent under zero padding.
@@ -1010,8 +1013,9 @@ $q\to\infty$ and then $\eta\downarrow0$.
 \end{proof}
 
 \begin{proof}[Lower estimates in Theorem~\ref{kp-rate}]
-Use the flat Walsh test of \cite[(E.7)]{SS2} with a choice of
-lift that retains the linear term in the estimate. Let $H$ be a
+Use the reversed Walsh test described immediately after
+\cite[(E.7)]{SS2}. We evaluate its norm exactly in $V_n$.
+Let $H$ be a
 symmetric sign matrix of order $n$ satisfying $H^2=nI$, where
 $2\le n\le t^{-2}$. Put $z_j=H_{j,\cdot}/\sqrt n$,
 $L_n=\log\sqrt n$ and $u_j=(L_n z_j,z_j)$. These are unit lifts
